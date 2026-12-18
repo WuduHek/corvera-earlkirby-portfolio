@@ -74,3 +74,4 @@ Browsers block `fetch()` on pages opened directly from a folder (`file://`), so 
 **Notes:**
 - GitHub Pages file names are case-sensitive: match `images/...` filenames in `data/portfolio.json` exactly.
 - Validate `data/portfolio.json` before pushing (for example, with `python -m json.tool data/portfolio.json`).
+  
