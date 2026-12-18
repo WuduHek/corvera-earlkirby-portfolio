@@ -1,0 +1,135 @@
+{
+  "personalInfo": {
+    "name": "Earl Kirby C. Corvera",
+    "shortName": "Earl Corvera",
+    "initials": "EC",
+    "title": "BSIT student",
+    "tagline": "3rd Year BSIT student at Caraga State University building practical, responsive web applications.",
+    "summary": [
+      "I'm a third-year Bachelor of Science in Information Technology student at Caraga State University in Ampayon, Butuan City, Philippines.",
+      "I build web applications across the frontend and backend, from room reservation systems powered by React and Supabase to personal finance apps built with Nuxt, NestJS, Prisma, and TypeScript."
+    ],
+    "about": [
+      "I'm Earl Kirby C. Corvera, a third-year Bachelor of Science in Information Technology student at Caraga State University in Ampayon, Butuan City, Philippines.",
+      "My work focuses on practical full-stack web development—connecting clean, responsive interfaces with organized backend services. So far, this includes deploying RoomSync with React and Supabase, building Pocketly with Nuxt, NestJS, Prisma, and TypeScript, and planning Cam Guard."
+    ],
+    "focusAreas": [
+      "Full-stack web development with React, Nuxt, NestJS, and TypeScript",
+      "Backend integration using Supabase, Prisma ORM, and Docker",
+      "Building responsive, accessible interfaces with HTML5, CSS3, and vanilla JavaScript"
+    ],
+    "facts": [
+      { "label": "Based in", "value": "Ampayon, Butuan City, Philippines" },
+      { "label": "Studying", "value": "BS Information Technology, Caraga State University" },
+      { "label": "Year level", "value": "3rd year" }
+    ],
+    "email": "earlkirby.corvera@carsu.edu.ph",
+    "profileImage": "images/profile.jpg",
+    "profileImageAlt": "Portrait photo of Earl Kirby C. Corvera",
+    "contactNote": "Have a question about one of my projects, or want to collaborate on a web development task? Send me an email or check out my GitHub."
+  },
+  "socialLinks": [
+    {
+      "platform": "GitHub",
+      "label": "WuduHek",
+      "url": "https://github.com/WuduHek",
+      "icon": "code"
+    },
+    {
+      "platform": "Email",
+      "label": "earlkirby.corvera@carsu.edu.ph",
+      "url": "mailto:earlkirby.corvera@carsu.edu.ph",
+      "icon": "email"
+    },
+    {
+      "platform": "Portfolio source code",
+      "label": "corvera-earlkirby-portfolio",
+      "url": "https://github.com/WuduHek/corvera-earlkirby-portfolio",
+      "icon": "repo"
+    }
+  ],
+  "skills": [
+    {
+      "category": "Frontend development",
+      "items": ["HTML5", "CSS3", "JavaScript", "TypeScript", "React", "Nuxt", "Vite"]
+    },
+    {
+      "category": "Backend and database",
+      "items": ["NestJS", "Supabase", "Prisma ORM", "REST API integration"]
+    },
+    {
+      "category": "Testing and tooling",
+      "items": ["Vitest", "ESLint", "Prettier", "Docker", "Git & GitHub"]
+    },
+    {
+      "category": "Architecture and practices",
+      "items": ["Service-layer organization", "Component-based UI", "Environment configuration"]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Caraga State University",
+      "degree": "Bachelor of Science in Information Technology",
+      "location": "Ampayon, Butuan City, Philippines",
+      "startYear": "2024",
+      "endYear": "Present",
+      "status": "3rd year",
+      "details": [
+        "Coursework and hands-on projects in full-stack web development using React, Vite, Supabase, Nuxt, NestJS, Prisma, and TypeScript."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "RoomSync",
+      "category": "Web app",
+      "status": "Deployed",
+      "statusTone": "done",
+      "summary": "A live campus room availability and reservation web app for checking vacant slots and booking rooms with equipment.",
+      "description": "RoomSync is a deployed web-based room scheduling and reservation system featuring account authentication and a student dashboard. Users can view live room occupancy and available time slots filtered by date and room type, create reservations with event details and equipment needs, and manage their bookings.",
+      "highlights": [
+        "Account access with sign-in and registration flows",
+        "Live room availability dashboard filterable by date and room type (meeting rooms, lecture halls, studios, and computer labs)",
+        "Reservation creation form with purpose/event title, room, date, time slot, and equipment selection",
+        "Dedicated My Bookings view with a modular React service layer backed by Supabase"
+      ],
+      "image": "images/roomsync.png",
+      "imageAlt": "RoomSync student dashboard showing available campus rooms with vacant status badges and a reservation creation form",
+      "technologies": ["React", "Vite", "JavaScript", "Supabase"],
+      "link": "https://room-sync-tau.vercel.app/",
+      "linkLabel": "Open live site"
+    },
+    {
+      "title": "Pocketly",
+      "category": "Full-stack app",
+      "status": "In Progress",
+      "statusTone": "progress",
+      "summary": "A pocket-sized personal finance and goal-based savings web app featuring MPIN sign-in, balance tracking, and spending insights.",
+      "description": "Pocketly (\"Your pocket-sized bank for the goals that matter\") is a full-stack personal banking and savings-goal application currently in progress. Built with a Nuxt frontend and a NestJS and Prisma backend, it supports mobile number and 4-digit MPIN authentication, main balance tracking, goal-based savings pockets, and 30-day spending overviews. No live link is available yet.",
+      "highlights": [
+        "Mobile number (+63) and 4-digit MPIN authentication with inactivity logout notice and account recovery links",
+        "Main balance card with quick actions (Cash-in, Cash-out, Transfer, Bank Transfer) and recent activity feed",
+        "Goal-based Pockets, 30-day spent vs. saved overview, and savings pace alerts",
+        "Full-stack architecture with Nuxt/TypeScript frontend (Vitest, ESLint) and NestJS/Prisma/Docker backend"
+      ],
+      "image": "images/pocketly.png",
+      "imageAlt": "Pocketly login screen displaying the mobile number input, 4-digit MPIN keypad, and tagline: Your pocket-sized bank for the goals that matter",
+      "technologies": ["Nuxt", "NestJS", "TypeScript", "Prisma", "Docker", "Vitest"]
+    },
+    {
+      "title": "Cam Guard",
+      "category": "Planned project",
+      "status": "In Development / Planning",
+      "statusTone": "progress",
+      "summary": "Upcoming project currently in the development and planning phase. Details and preview assets coming soon.",
+      "description": "Cam Guard is currently in the development and planning stage. Its full project scope, features, technical stack, and preview screenshots will be added here as development progresses. No live link is available yet.",
+      "highlights": [
+        "Currently in development and planning stage",
+        "Project scope, features, and technical details to be added soon"
+      ],
+      "image": "",
+      "imageAlt": "Placeholder for Cam Guard project preview",
+      "technologies": []
+    }
+  ]
+}
