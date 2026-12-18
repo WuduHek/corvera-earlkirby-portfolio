@@ -171,7 +171,13 @@ function showError(error) {
 
 function showContent() {
   $("#status-panel").hidden = true;
-  contentSections().forEach((section) => { section.hidden = false; });
+  contentSections().forEach((section) => {
+    if (section.id === "certificates") {
+      section.hidden = !asArray(state.data && state.data.certificates).length;
+    } else {
+      section.hidden = false;
+    }
+  });
   $("#main").setAttribute("aria-busy", "false");
   updateOnScroll();
 }
@@ -186,6 +192,7 @@ function renderPortfolio(data) {
   renderSkills(data.skills);
   renderEducation(data.education);
   renderProjects(data.projects);
+  renderCertificates(data.certificates);
   renderContact(data.personalInfo, data.socialLinks);
   renderFooter(data.personalInfo);
 }
@@ -445,6 +452,105 @@ function setFilter(category) {
   applyProjectFilters();
 }
 
+/* ---------- Certificates ---------- */
+function certPdfLink(cert, className, label = "Open PDF") {
+  if (!cert.pdf) return null;
+  return el("a", {
+    className,
+    href: cert.pdf,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, [
+    label,
+    hiddenText(`: ${cert.title || "Certificate"} (opens in a new tab)`),
+    icon("external")
+  ]);
+}
+
+function renderCertificates(certificates) {
+  const items = asArray(certificates);
+  const section = $("#certificates");
+  const list = $("#certificates-list");
+  if (!section || !list) return;
+
+  if (!items.length) {
+    section.hidden = true;
+    list.replaceChildren();
+    return;
+  }
+
+  list.replaceChildren(...items.map((cert, index) => {
+    const titleId = `cert-title-${index}`;
+    return el("article", { className: "cert-card", "aria-labelledby": titleId }, [
+      createMedia({
+        src: cert.image,
+        alt: cert.imageAlt || `${cert.title || "Course"} certificate`,
+        fit: "contain"
+      }),
+      el("div", { className: "cert-body" }, [
+        (cert.issuer || cert.issued)
+          ? el("p", { className: "cert-meta" }, [
+              cert.issuer ? el("span", { className: "cert-issuer", text: cert.issuer }) : null,
+              cert.issued ? el("span", { text: cert.issued }) : null
+            ])
+          : null,
+        el("h3", { className: "cert-title", id: titleId, text: cert.title || "Certificate" }),
+        cert.certificateId
+          ? el("p", { className: "cert-id", text: `ID: ${cert.certificateId}` })
+          : null,
+        el("div", { className: "cert-actions" }, [
+          el("button", {
+            type: "button",
+            className: "btn btn-ghost",
+            "aria-haspopup": "dialog",
+            dataset: { certificate: index }
+          }, ["View certificate", hiddenText(`: ${cert.title || "Certificate"}`)]),
+          certPdfLink(cert, "text-link")
+        ])
+      ])
+    ]);
+  }));
+}
+
+function openCertificateDialog(index, opener) {
+  const cert = asArray(state.data && state.data.certificates)[index];
+  const dialog = $("#project-dialog");
+  if (!cert || typeof dialog.showModal !== "function") return;
+
+  $("#dialog-body").replaceChildren(
+    el("button", {
+      type: "button",
+      className: "icon-btn dialog-close",
+      "aria-label": "Close certificate preview",
+      dataset: { close: "" }
+    }, [icon("close")]),
+    createMedia({
+      src: cert.image,
+      alt: cert.imageAlt || `${cert.title || "Course"} certificate`,
+      fit: "contain",
+      className: "is-cert",
+      eager: true
+    }),
+    el("div", { className: "dialog-content" }, [
+      (cert.issuer || cert.issued)
+        ? el("p", { className: "cert-meta" }, [
+            cert.issuer ? el("span", { className: "cert-issuer", text: cert.issuer }) : null,
+            cert.issued ? el("span", { text: `Issued ${cert.issued}` }) : null
+          ])
+        : null,
+      el("h2", { className: "dialog-title", id: "dialog-title", text: cert.title || "Certificate" }),
+      cert.recipient ? el("p", { className: "dialog-desc", text: `Awarded to ${cert.recipient}` }) : null,
+      cert.certificateId ? el("p", { className: "cert-id", text: `Certificate ID: ${cert.certificateId}` }) : null,
+      certPdfLink(cert, "btn btn-primary", "Open PDF certificate")
+    ])
+  );
+
+  state.lastOpener = opener || null;
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  $(".dialog-close", dialog).focus();
+}
+
 /* ---------- Contact / footer ---------- */
 function renderContact(info, socialLinks) {
   $("#contact-note").textContent = info.contactNote || "";
@@ -527,6 +633,14 @@ function initProjectDialog() {
     const button = event.target.closest("button[data-project]");
     if (button) openProjectDialog(Number(button.dataset.project), button);
   });
+
+  const certList = $("#certificates-list");
+  if (certList) {
+    certList.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-certificate]");
+      if (button) openCertificateDialog(Number(button.dataset.certificate), button);
+    });
+  }
 
   dialog.addEventListener("click", (event) => {
     // Close button, or a click on the backdrop (outside the content)

@@ -1087,6 +1087,81 @@ main {
   margin-top: 0.5rem;
 }
 
+/* ---------- 11b. Certificates ---------- */
+.cert-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.cert-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease;
+}
+
+.cert-card:hover,
+.cert-card:focus-within {
+  border-color: var(--line-strong);
+}
+
+.cert-card .media {
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid var(--line);
+}
+
+.cert-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.25rem 1.35rem 1.4rem;
+}
+
+.cert-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.65rem;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.cert-issuer {
+  font-weight: 700;
+  color: var(--accent-text);
+}
+
+.cert-title {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.cert-id {
+  margin: 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.cert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.15rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.dialog-body > .media.is-cert {
+  aspect-ratio: 4 / 3;
+  max-height: 60vh;
+}
+
 /* ---------- 12. Contact (Grid + Flexbox) ---------- */
 .contact {
   display: grid;
@@ -1214,12 +1289,17 @@ main {
 
 /* ---------- 15. Wide desktop: featured project goes horizontal ---------- */
 @media (min-width: 40em) {
-  .project-grid {
+  .project-grid,
+  .cert-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 56em) {
+  .cert-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .project-card.is-featured {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     grid-template-rows: auto;

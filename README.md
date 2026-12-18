@@ -7,7 +7,7 @@
 
 ## Description
 
-A responsive personal portfolio website whose content lives entirely in one JSON file, `data/portfolio.json`. `index.html` holds only the semantic page structure and empty containers. On page load, `js/script.js` fetches the JSON and builds the **Home**, **About**, **Skills & Education**, **Projects**, and **Contact** sections from it. Adding a project, skill, education entry, or social link is a JSON edit only; no HTML or JavaScript changes are needed.
+A responsive personal portfolio website whose content lives entirely in one JSON file, `data/portfolio.json`. `index.html` holds only the semantic page structure and empty containers. On page load, `js/script.js` fetches the JSON and builds the **Home**, **About**, **Skills & Education**, **Projects**, **Certificates**, and **Contact** sections from it. Adding a project, skill, education entry, or social link is a JSON edit only; no HTML or JavaScript changes are needed.
 
 The design uses a Discord-inspired dark theme by default (`#36393f` / `#2f3136` / `#202225` dark gray backgrounds with `#5865f2` blurple accents) and preserves the original light theme (`#f8f6fd` / white with `#0d0a14` text and `#6d28d9` / `#7c3aed` accents).
 
@@ -41,7 +41,14 @@ corvera-earlkirby-portfolio/
 └── images/
     ├── profile.jpg
     ├── roomsync.png
-    └── pocketly.png
+    ├── pocketly.png
+    └── certificates/
+        ├── htmlcert.jpg
+        ├── htmlcert.pdf
+        ├── csscert.jpg
+        ├── csscert.pdf
+        ├── jscert.jpg
+        └── jscert.pdf
 ```
 
 All paths are relative (`data/portfolio.json`, `images/...`), so the site works on a GitHub Pages project subpath.
@@ -74,4 +81,3 @@ Browsers block `fetch()` on pages opened directly from a folder (`file://`), so 
 **Notes:**
 - GitHub Pages file names are case-sensitive: match `images/...` filenames in `data/portfolio.json` exactly.
 - Validate `data/portfolio.json` before pushing (for example, with `python -m json.tool data/portfolio.json`).
-  

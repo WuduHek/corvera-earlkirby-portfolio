@@ -3,7 +3,7 @@
     "name": "Earl Kirby C. Corvera",
     "shortName": "Earl Corvera",
     "initials": "EC",
-    "title": "BSIT student",
+    "title": "BSIT Student",
     "tagline": "3rd Year BSIT student at Caraga State University building practical, responsive web applications.",
     "summary": [
       "I'm a third-year Bachelor of Science in Information Technology student at Caraga State University in Ampayon, Butuan City, Philippines.",
@@ -130,6 +130,38 @@
       "image": "",
       "imageAlt": "Placeholder for Cam Guard project preview",
       "technologies": []
+    }
+  ],
+  "certificates": [
+    {
+      "title": "Introduction to HTML",
+      "issuer": "Sololearn",
+      "recipient": "Earl Corvera",
+      "issued": "14 December, 2026",
+      "certificateId": "CC-RJI898CM",
+      "image": "images/certificates/htmlcert.jpg",
+      "imageAlt": "Sololearn certificate awarded to Earl Corvera for completing Introduction to HTML, Certificate ID CC-RJI898CM, issued 14 December 2026",
+      "pdf": "images/certificates/htmlcert.pdf"
+    },
+    {
+      "title": "Introduction to CSS",
+      "issuer": "Sololearn",
+      "recipient": "Earl Corvera",
+      "issued": "14 December, 2026",
+      "certificateId": "CC-QQGFHMAJ",
+      "image": "images/certificates/csscert.jpg",
+      "imageAlt": "Sololearn certificate awarded to Earl Corvera for completing Introduction to CSS, Certificate ID CC-QQGFHMAJ, issued 14 December 2026",
+      "pdf": "images/certificates/csscert.pdf"
+    },
+    {
+      "title": "Introduction to JavaScript",
+      "issuer": "Sololearn",
+      "recipient": "Earl Corvera",
+      "issued": "14 December, 2026",
+      "certificateId": "CC-HSMCFDCK",
+      "image": "images/certificates/jscert.jpg",
+      "imageAlt": "Sololearn certificate awarded to Earl Corvera for completing Introduction to JavaScript, Certificate ID CC-HSMCFDCK, issued 14 December 2026",
+      "pdf": "images/certificates/jscert.pdf"
     }
   ]
 }
